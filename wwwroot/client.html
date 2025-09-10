@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>کلاینت دمو دوره Dapper – HTML/CSS/JS خالص</title>
+    <style>
+        :root {
+            --bg: #0f1222;
+            --panel: #171a2b;
+            --elev: #1d2136;
+            --muted: #8b90a9;
+            --text: #f3f5ff;
+            --acc: #6c79ff;
+            --acc2: #20d3c2;
+            --danger: #ff5277;
+            --ok: #2ad17c;
+            --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+            --radius: 16px;
+            --radius-sm: 12px;
+            --radius-xl: 22px;
+            --gap: 12px;
+            --gap-lg: 20px;
+            --border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(1200px 600px at 100% -10%, #20244a33, transparent), radial-gradient(800px 400px at -10% 20%, #3fd1c233, transparent), var(--bg);
+            color: var(--text);
+            font: 15px/1.6 IRANSans, Vazirmatn, Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial
+        }
+
+        .app {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 16px
+        }
+
+        header {
+            display: flex;
+            gap: var(--gap-lg);
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--acc), #9aa2ff 70%);
+            box-shadow: var(--shadow)
+        }
+
+        .brand h1 {
+            font-size: 18px;
+            margin: 0;
+            font-weight: 700
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 2px
+        }
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: 1.2fr .9fr .9fr .9fr .6fr auto;
+            gap: var(--gap)
+        }
+
+        .panel {
+            background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+            border: var(--border);
+            backdrop-filter: blur(8px);
+            border-radius: var(--radius);
+            padding: 10px 12px;
+            box-shadow: var(--shadow)
+        }
+
+        .input,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: var(--border);
+            background: var(--elev);
+            color: var(--text);
+            outline: 0
+        }
+
+        .btn {
+            appearance: none;
+            border: var(--border);
+            background: linear-gradient(180deg, var(--acc), #5562ff);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+            box-shadow: var(--shadow)
+        }
+
+            .btn:hover {
+                transform: translateY(-1px)
+            }
+
+            .btn.secondary {
+                background: linear-gradient(180deg, #2a2f4e, #232743)
+            }
+
+            .btn.ghost {
+                background: transparent;
+                border: 1px dashed rgba(255, 255, 255, .2)
+            }
+
+            .btn.danger {
+                background: linear-gradient(180deg, #ff6a8f, #ff3d6a)
+            }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: var(--gap)
+        }
+
+        .card {
+            grid-column: span 4;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+            border: var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative
+        }
+
+            .card h3 {
+                margin: 0;
+                font-size: 16px
+            }
+
+        .meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #2a2f4e;
+            color: #cbd0ff;
+            border: var(--border)
+        }
+
+        .stars {
+            display: inline-flex;
+            gap: 2px
+        }
+
+        .star {
+            width: 14px;
+            height: 14px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .3))
+        }
+
+        .card .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .empty {
+            padding: 40px;
+            text-align: center;
+            color: var(--muted)
+        }
+
+        .pagination {
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .pager {
+            display: flex;
+            gap: 8px
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 50
+        }
+
+            .toast .item {
+                background: var(--panel);
+                border: var(--border);
+                padding: 10px 12px;
+                border-radius: 12px;
+                box-shadow: var(--shadow)
+            }
+
+        dialog {
+            border: none;
+            border-radius: var(--radius-xl);
+            padding: 0;
+            max-width: 720px;
+            width: 96%;
+            background: linear-gradient(180deg, rgb(9 10 19), rgb(16 27 33));
+            color: var(--text);
+            border: 1px solid;
+        }
+
+            dialog::backdrop {
+                background: rgba(0, 0, 0, .5)
+            }
+
+        .modal {
+            padding: 16px
+        }
+
+            .modal h3 {
+                margin: 0 0 8px
+            }
+
+            .modal .grid-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: var(--gap)
+            }
+
+        textarea {
+            width: 100%;
+            min-height: 90px;
+            padding: 10px;
+            border-radius: 12px;
+            background: var(--elev);
+            border: var(--border);
+            color: var(--text)
+        }
+
+        .switch {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        @media (max-width:1024px) {
+            .card {
+                grid-column: span 6
+            }
+
+            .toolbar {
+                grid-template-columns: 1fr 1fr 1fr
+            }
+        }
+
+        @media (max-width:640px) {
+            .card {
+                grid-column: span 12
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px
+            }
+
+            .toolbar {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <header>
+            <div class="brand">
+                <div class="logo" aria-hidden="true"></div>
+                <div>
+                    <h1>کلاینت دمو دوره Dapper</h1>
+                    <div class="sub">HTML + CSS + JS خالص • صفحه‌بندی، جستجو، مرتب‌سازی، هندل خطا</div>
+                </div>
+            </div>
+            <div class="switch">
+                <label><input type="checkbox" id="mockToggle" checked> استفاده از دادهٔ ساختگی (بدون بک‌اند)</label>
+            </div>
+        </header>
+
+        <section class="panel toolbar" role="region" aria-label="نوار ابزار فیلتر">
+            <input id="q" class="input" placeholder="جستجو: عنوان سرویس..." />
+            <select id="cat">
+                <option value="">همه دسته‌ها</option>
+                <option>عمومی</option>
+                <option>خدمات خانگی</option>
+                <option>آی‌تی</option>
+                <option>حمل‌ونقل</option>
+                <option>طراحی</option>
+            </select>
+            <select id="rating">
+                <option value="0">حداقل امتیاز: همه</option>
+                <option value="3">۳+</option>
+                <option value="4">۴+</option>
+                <option value="4.5">۴.۵+</option>
+            </select>
+            <select id="sort">
+                <option value="createdAt_desc">جدیدترین</option>
+                <option value="RatingAvg_desc">بالاترین امتیاز</option>
+                <option value="title_asc">نام (الف→ی)</option>
+            </select>
+            <select id="pagesize">
+                <option>6</option>
+                <option selected>9</option>
+                <option>12</option>
+                <option>24</option>
+            </select>
+            <button id="btnNew" class="btn" type="button">+ سرویس جدید</button>
+        </section>
+
+        <main id="list" class="grid" aria-live="polite"></main>
+
+        <div class="pagination">
+            <div class="pager">
+                <button id="prev" class="btn secondary" type="button">قبلی</button>
+                <button id="next" class="btn secondary" type="button">بعدی</button>
+            </div>
+            <div id="pageInfo" class="sub"></div>
+        </div>
+    </div>
+
+    <dialog id="modalService">
+        <div class="modal">
+            <h3>افزودن سرویس جدید</h3>
+            <div class="grid-2">
+                <div>
+                    <label>عنوان</label>
+                    <input id="svcTitle" class="input" placeholder="مثلاً: پشتیبانی سرور" />
+                </div>
+                <div>
+                    <label>دسته‌بندی</label>
+                    <select id="svcCat">
+                        <option selected>عمومی</option>
+                        <option>خدمات خانگی</option>
+                        <option>آی‌تی</option>
+                        <option>حمل‌ونقل</option>
+                        <option>طراحی</option>
+                    </select>
+                </div>
+                <div>
+                    <label>توضیحات</label>
+                    <textarea id="svcDesc" placeholder="توضیح کوتاه"></textarea>
+                </div>
+                <div>
+                    <label>امتیاز اولیه (اختیاری)</label>
+                    <input id="svcRating" class="input" type="number" min="0" max="5" step="0.1" placeholder="مثلاً 4.5" />
+                </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px">
+                <button class="btn secondary" onclick="closeModal('modalService')">انصراف</button>
+                <button class="btn" id="saveServiceBtn">ثبت سرویس</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="modalReviews">
+        <div class="modal">
+            <h3 id="revTitle">نظرات سرویس</h3>
+            <div id="reviewsWrap"></div>
+            <hr style="border-color:rgba(255,255,255,.08);margin:12px 0">
+            <div class="grid-2">
+                <input id="revAuthor" class="input" placeholder="نام شما" />
+                <input id="revRate" class="input" type="number" min="1" max="5" step="1" placeholder="امتیاز 1..5" />
+                <textarea id="revText" placeholder="دیدگاه..."></textarea>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px">
+                <button class="btn secondary" onclick="closeModal('modalReviews')">بستن</button>
+                <button class="btn" id="addReviewBtn">ثبت نظر</button>
+            </div>
+        </div>
+    </dialog>
+
+    <div id="toasts" class="toast" aria-live="polite"></div>
+
+    <script>
+        // ========= Config =========
+        const API_BASE = "https://localhost:7093"; // آدرس وب‌اپی شما
+        let USE_MOCKS = true; // با سوییچ هدر کنترل میشه
+
+        // ========= State =========
+        const state = {
+            page: 1,
+            pageSize: 9,
+            search: "",
+            category: "all",
+            minRating: 0,
+            sort: "createdAt_desc",
+            totalPages: 1,
+            totalItems: 0,
+            current: []
+        };
+
+        // ========= Utilities =========
+        const $ = sel => document.querySelector(sel);
+        const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+        function toast(msg, type = "info") {
+            const wrap = $("#toasts");
+            const el = document.createElement("div");
+            el.className = "item";
+            el.style.borderLeft = `4px solid ${type === 'error' ? 'var(--danger)' : type === 'success' ? 'var(--ok)' : 'var(--acc2)'}`;
+            el.textContent = msg;
+            wrap.appendChild(el);
+            setTimeout(() => { el.remove(); }, 3500);
+        }
+
+        function stars(n) {
+            const full = Math.floor(n || 0); const half = (n - full) >= .5;
+            let html = "";
+            for (let i = 0; i < 5; i++) {
+                const fill = i < full ? '#ffd66e' : (i === full && half ? 'url(#g)' : 'none');
+                const stroke = i < full || (i === full && half) ? '#ffd66e' : '#9aa0be';
+                html += `<svg class="star" viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="50%" stop-color="#ffd66e"/><stop offset="50%" stop-color="transparent"/></linearGradient></defs><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.9 5.82 22 7 14.14l-5-4.87 6.91-1.01z" fill="${fill}" stroke="${stroke}" stroke-width="1"/></svg>`
+            }
+            return `<span class="stars" title="امتیاز ${n}">${html}</span>`
+        }
+
+        function fmtDate(iso) {
+            const d = new Date(iso); return d.toLocaleDateString('fa-IR');
+        }
+
+        function qs(obj) {
+            const u = new URLSearchParams();
+            Object.entries(obj).forEach(([k, v]) => { if (v !== undefined && v !== null && v !== "") u.set(k, v) });
+            return u.toString();
+        }
+
+        // ========= Mock Data =========
+        const mockServices = Array.from({ length: 73 }).map((_, i) => ({
+            id: i + 1,
+            title: `سرویس شماره ${i + 1}`,
+            category: ["خدمات خانگی", "آی‌تی", "حمل‌ونقل", "طراحی"][i % 4],
+            description: "کیفیت بالا با پشتیبانی سریع.",
+            ratingAvg: Math.round((Math.random() * 4 + 1) * 10) / 10,
+            ratingCount: Math.floor(Math.random() * 300),
+            createdAt: new Date(Date.now() - i * 86400000).toISOString()
+        }));
+
+        const mockReviews = Array.from({ length: 140 }).map((_, i) => ({
+            id: i + 1,
+            serviceId: (i % 20) + 1,
+            author: ["سارا", "علی", "مینا", "رضا"][i % 4],
+            rating: (i % 5) + 1,
+            comment: "عالی بود",
+            createdAt: new Date(Date.now() - i * 43200000).toISOString()
+        }));
+
+        // ========= API Layer =========
+        class ApiError extends Error { constructor(message, status, problem) { super(message); this.status = status; this.problem = problem; } }
+
+        async function http(path, init = {}) {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), init.timeoutMs ?? 15000);
+            try {
+                const res = await fetch(API_BASE + path, { ...init, signal: ctrl.signal });
+                if (!res.ok) {
+                    let problem; try { problem = await res.json(); } catch { problem = { title: res.statusText, status: res.status } }
+                    throw new ApiError(`HTTP ${res.status}`, res.status, problem);
+                }
+                return res.status === 204 ? undefined : await res.json();
+            } finally { clearTimeout(t); }
+        }
+
+        const api = {
+            async getServices(p) {
+                if (USE_MOCKS) {
+                    let items = [...mockServices];
+                    if (p.search) items = items.filter(s => s.title.includes(p.search));
+                    if (p.category && p.category !== "all") items = items.filter(s => s.category === p.category);
+                    if (p.minRating) items = items.filter(s => s.ratingAvg >= Number(p.minRating));
+                    if (p.sort === "createdAt_desc") items.sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt));
+                    if (p.sort === "RatingAvg_desc") items.sort((a, b) => b.ratingAvg - a.ratingAvg);
+                    if (p.sort === "title_asc") items.sort((a, b) => a.title.localeCompare(b.title, 'fa'));
+                    const totalItems = items.length; const totalPages = Math.max(1, Math.ceil(totalItems / p.pageSize));
+                    const page = Math.min(Math.max(1, p.page), totalPages);
+                    const start = (page - 1) * p.pageSize; const paged = items.slice(start, start + p.pageSize);
+                    return { items: paged, page, pageSize: p.pageSize, totalItems, totalPages, hasNext: page < totalPages, hasPrev: page > 1 };
+                }
+                const query = qs(p);
+                return await http(`/api/services?${query}`);
+            },
+            async createService(body) {
+                if (USE_MOCKS) {
+                    const item = { id: mockServices.length + 1, ratingAvg: body.ratingAvg || 0, ratingCount: 0, createdAt: new Date().toISOString(), ...body };
+                    mockServices.unshift(item); return item;
+                }
+                return await http(`/api/services`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+            },
+            async getReviews(serviceId, p) {
+                if (USE_MOCKS) {
+                    let items = mockReviews.filter(r => r.serviceId === serviceId);
+                    items.sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt));
+                    const totalItems = items.length; const totalPages = Math.max(1, Math.ceil(totalItems / p.pageSize));
+                    const page = Math.min(Math.max(1, p.page), totalPages);
+                    const start = (page - 1) * p.pageSize; const paged = items.slice(start, start + p.pageSize);
+                    return { items: paged, page, pageSize: p.pageSize, totalItems, totalPages, hasNext: page < totalPages, hasPrev: page > 1 };
+                }
+                const query = qs(p);
+                return await http(`/api/services/${serviceId}/reviews?${query}`);
+            },
+            async addReview(serviceId, body) {
+                if (USE_MOCKS) {
+                    const item = { id: mockReviews.length + 1, serviceId, createdAt: new Date().toISOString(), ...body };
+                    mockReviews.unshift(item); return item;
+                }
+                return await http(`/api/services/${serviceId}/reviews`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+            }
+        };
+
+        // ========= Render =========
+        async function load() {
+            try {
+                const res = await api.getServices({
+                    page: state.page,
+                    pageSize: state.pageSize,
+                    search: state.search,
+                    category: state.category,
+                    minRating: state.minRating,
+                    sort: state.sort
+                });
+                state.totalItems = res.totalItems; state.totalPages = res.totalPages; state.page = res.page; state.current = res.items;
+                renderList(); renderPager();
+            } catch (err) {
+                console.error(err);
+                toast((err.problem?.title || 'خطا در دریافت اطلاعات') + (err.problem?.detail ? ' — ' + err.problem.detail : ''), 'error');
+            }
+        }
+
+        function renderList() {
+            const wrap = $("#list"); wrap.innerHTML = "";
+            if (!state.current.length) { wrap.innerHTML = `<div class='card empty' style='grid-column:span 12'>چیزی پیدا نشد.</div>`; return; }
+            state.current.forEach(s => {
+                const el = document.createElement('article');
+                el.className = 'card';
+                el.innerHTML = `
+                  <div class='row'>
+                    <h3>${s.title}</h3>
+                    <span class='badge'>${s.category}</span>
+                  </div>
+                  <div class='meta'>
+                    <span>${stars(s.ratingAvg)} (${s.ratingCount})</span>
+                    <span>تاریخ: ${fmtDate(s.createdAt)}</span>
+                  </div>
+                  <p style='color:#d7dbffb3;margin:4px 0 8px'>${s.description}</p>
+                  <div class='row'>
+                    <button class='btn' data-id='${s.id}' data-act='reviews'>نظرات</button>
+                    <button class='btn ghost' data-id='${s.id}' data-act='favorite'>ذخیره</button>
+                  </div>
+                `;
+                wrap.appendChild(el);
+            });
+            // delegate buttons
+            wrap.onclick = (e) => {
+                const btn = e.target.closest('button'); if (!btn) return;
+                const id = Number(btn.dataset.id); const act = btn.dataset.act;
+                if (act === 'reviews') openReviews(id);
+                if (act === 'favorite') toast('به لیست علاقه‌مندی‌ها اضافه شد', 'success');
+            }
+        }
+
+        function renderPager() {
+            $("#pageInfo").textContent = `صفحه ${state.page} از ${state.totalPages} — ${state.totalItems} مورد`;
+            $("#prev").disabled = state.page <= 1;
+            $("#next").disabled = state.page >= state.totalPages;
+        }
+
+        // ========= Events =========
+        $("#mockToggle").addEventListener('change', (e) => { USE_MOCKS = e.target.checked; toast(USE_MOCKS ? 'حالت دادهٔ ساختگی فعال شد' : 'اتصال به وب‌اپی فعال شد', 'info'); load(); });
+        $("#q").addEventListener('input', debounce(() => { state.search = $("#q").value.trim(); state.page = 1; load(); }, 350));
+        $("#cat").addEventListener('change', () => { state.category = $("#cat").value; state.page = 1; load(); });
+        $("#rating").addEventListener('change', () => { state.minRating = Number($("#rating").value); state.page = 1; load(); });
+        $("#sort").addEventListener('change', () => { state.sort = $("#sort").value; state.page = 1; load(); });
+        $("#pagesize").addEventListener('change', () => { state.pageSize = Number($("#pagesize").value); state.page = 1; load(); });
+        $("#prev").addEventListener('click', () => { if (state.page > 1) { state.page--; load(); } });
+        $("#next").addEventListener('click', () => { if (state.page < state.totalPages) { state.page++; load(); } });
+
+        $("#btnNew").addEventListener('click', () => openModal('modalService'));
+        $("#saveServiceBtn").addEventListener('click', saveService);
+        $("#addReviewBtn").addEventListener('click', addReview);
+
+        function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); } }
+
+        // ========= Modals =========
+        function openModal(id) { const d = $("#" + id); d.showModal(); }
+        function closeModal(id) { const d = $("#" + id); d.close(); }
+
+        async function saveService() {
+            const title = $("#svcTitle").value.trim();
+            const category = $("#svcCat").value.trim() || 'عمومی';
+            const description = $("#svcDesc").value.trim();
+            const rating = Number($("#svcRating").value) || 0;
+            if (!title) { toast('عنوان الزامی است', 'error'); return; }
+            try {
+                const created = await api.createService({ title, category, description, ratingAvg: rating });
+                toast('سرویس با موفقیت اضافه شد', 'success');
+                closeModal('modalService');
+                Object.assign(state, { page: 1, search: "" });
+                load();
+            } catch (err) {
+                toast(err.problem?.title || 'خطا در ثبت سرویس', 'error');
+            }
+        }
+
+        let currentServiceId = null;
+        async function openReviews(serviceId) {
+            currentServiceId = serviceId;
+            $("#revTitle").textContent = `نظرات سرویس #${serviceId}`;
+            openModal('modalReviews');
+            await renderReviews(serviceId);
+        }
+
+        async function renderReviews(serviceId) {
+            const wrap = $("#reviewsWrap"); wrap.innerHTML = '<div class="sub">در حال بارگذاری…</div>';
+            try {
+                const res = await api.getReviews(serviceId, { page: 1, pageSize: 6 });
+                wrap.innerHTML = res.items.map(r => `
+                  <div class='panel' style='margin:8px 0'>
+                    <div style='display:flex;justify-content:space-between'>
+                      <strong>${r.author}</strong>
+                      <span>${stars(r.rating)}</span>
+                    </div>
+                    <div class='sub'>${fmtDate(r.createdAt)}</div>
+                    <div style='margin-top:6px;color:#d7dbffb3'>${r.comment}</div>
+                  </div>
+                `).join('');
+                if (!res.items.length) wrap.innerHTML = `<div class='sub'>هنوز نظری ثبت نشده است.</div>`;
+            } catch (err) {
+                wrap.innerHTML = `<div class='sub'>خطا در دریافت نظرات</div>`;
+                toast(err.problem?.title || 'خطا در دریافت نظرات', 'error');
+            }
+        }
+
+        async function addReview() {
+            const author = $("#revAuthor").value.trim() || 'مهمان';
+            const rating = Number($("#revRate").value) || 5;
+            const comment = $("#revText").value.trim();
+            if (!comment) { toast('متن نظر را وارد کنید', 'error'); return; }
+            try {
+                await api.addReview(currentServiceId, { author, rating, comment });
+                $("#revText").value = ''; $("#revRate").value = ''; $("#revAuthor").value = '';
+                toast('نظر شما ثبت شد', 'success');
+                renderReviews(currentServiceId);
+            } catch (err) {
+                toast(err.problem?.title || 'خطا در ثبت نظر', 'error');
+            }
+        }
+
+        // ========= Boot =========
+        window.addEventListener('DOMContentLoaded', () => {
+            // sync toggle
+            $("#mockToggle").checked = USE_MOCKS;
+            load();
+        });
+
+    </script>
+</body>
+
+</html>
